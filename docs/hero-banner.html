@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dbt-training hero banner</title>
+<!--
+  Source for docs/hero-banner.png. Regenerate with:
+      python docs/render_banner.py
+  (renders this file at 1200x420 CSS px, 2x scale -> 2400x840 PNG)
+
+  Message: a 16-module dbt course in three tiers, with slides, exercises
+  and one dbt project you build step by step. The course map is the real
+  one: module numbers and names from presentation/module_01.md to
+  module_12.md (Tiers 1 and 2), Tier 3 from docs/dbt_training_agenda_*.md,
+  tier split from README.md. The project row is the real excercises/ layout
+  (project name dbt_training)
+  and materializations from excercises/dbt_project.yml.
+
+  Colours: orange = dbt, the accent. Green, amber and rose = Tier 1, 2 and 3,
+  the same tier colours the course overview deck uses. Dashed = planned.
+-->
+<style>
+  :root {
+    --ink:        #e6e9ef;
+    --ink-soft:   #a3acbb;
+    --line:       #2a2f3a;
+    --orange:     #ff694b;
+    --orange-soft:#ffa18c;
+    --white:      #f6f7fa;
+    --card:       #12151c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 420px; }
+  body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(640px 400px at 76% 30%, rgba(255,105,75,.17) 0%, rgba(255,105,75,0) 66%),
+      radial-gradient(520px 340px at 100% 96%, rgba(251,191,36,.10) 0%, rgba(251,191,36,0) 70%),
+      radial-gradient(520px 360px at 4% 8%, rgba(255,161,140,.06) 0%, rgba(255,161,140,0) 70%),
+      linear-gradient(135deg, #08090d 0%, #0c0e13 55%, #14100f 100%);
+  }
+  .banner {
+    width: 1200px; height: 420px; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 592px; align-items: center;
+    gap: 28px; padding: 0 60px;
+  }
+  /* faint dot grid, like the dotted canvas of the course mind map */
+  .banner::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(230,233,239,.22) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: linear-gradient(100deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,0) 46%);
+    -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,.8) 0%, rgba(0,0,0,0) 46%);
+  }
+  .copy { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--orange-soft);
+    background: rgba(255,105,75,.12);
+    border: 1px solid rgba(255,105,75,.42);
+    border-radius: 999px; padding: 7px 15px 7px 11px; margin-bottom: 18px;
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 9px var(--orange); }
+  h1 {
+    font-size: 66px; line-height: 1; font-weight: 800; letter-spacing: -2px;
+    color: var(--white);
+  }
+  h1 span { color: var(--orange); }
+  .tagline { margin-top: 14px; font-size: 24px; line-height: 1.28; font-weight: 500; color: var(--ink); letter-spacing: -.3px; }
+  .tagline em { font-style: normal; color: var(--orange-soft); }
+  .sub { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); max-width: 450px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+  .chip {
+    font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; color: var(--ink);
+    border: 1px solid var(--line); background: rgba(20,22,28,.88);
+    border-radius: 6px; padding: 5px 9px;
+  }
+  .chip b { color: var(--orange-soft); font-weight: 600; }
+
+  .art { position: relative; z-index: 1; height: 372px; }
+  .art svg { width: 100%; height: 100%; overflow: visible; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+  .sans { font-family: "Inter", "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="banner">
+
+  <div class="copy">
+    <div class="eyebrow"><span class="dot"></span>Hands-on dbt course</div>
+    <h1>dbt <span>Training</span></h1>
+    <p class="tagline">Slides, exercises and <em>one dbt project</em> you build step by step.</p>
+    <p class="sub">For analysts who know SQL and are new to dbt. It teaches dbt Core on Snowflake with Bronze, Silver and Gold layers. Trainer guides are included.</p>
+    <div class="chips">
+      <span class="chip"><b>16</b> modules</span>
+      <span class="chip"><b>3</b> tiers</span>
+      <span class="chip"><b>12</b> slide decks</span>
+      <span class="chip"><b>8</b> weeks</span>
+    </div>
+  </div>
+
+  <div class="art">
+    <svg viewBox="0 0 592 372" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="soft" x="-25%" y="-25%" width="150%" height="160%">
+          <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.5"/>
+        </filter>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#ff8a70"/>
+        </marker>
+      </defs>
+
+      <!-- ================= CARD: the course map ================= -->
+      <g filter="url(#soft)">
+        <rect x="10" y="6" width="572" height="276" rx="16" fill="#12151c" stroke="#2a2f3a"/>
+      </g>
+      <text x="34" y="31" class="sans" font-size="12" font-weight="700" letter-spacing="1.3" fill="#ff8a70">THE COURSE MAP</text>
+      <text x="558" y="31" text-anchor="end" class="sans" font-size="11.5" fill="#a3acbb">16 modules in 3 tiers</text>
+      <line x1="34" y1="43" x2="558" y2="43" stroke="#232833" stroke-width="1.5"/>
+
+      <!-- Tier 1 -->
+      <rect x="26" y="54" width="170" height="218" rx="10" fill="#0f1a14" stroke="#1f4a30"/>
+      <rect x="26" y="54" width="170" height="3" rx="1.5" fill="#4ade80"/>
+      <text x="38" y="75" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#4ade80">TIER 1</text>
+      <text x="38" y="93" class="sans" font-size="14" font-weight="700" fill="#f6f7fa">Foundations</text>
+      <text x="38" y="109" class="sans" font-size="10.5" fill="#8fa39a">slides + exercises</text>
+      <line x1="38" y1="119" x2="184" y2="119" stroke="#1f3a2a"/>
+      <g class="sans" font-size="11.5" fill="#d9e6de">
+        <text x="38" y="139"><tspan class="mono" fill="#4ade80" font-size="10.5">01</tspan><tspan x="60">Why dbt</tspan></text>
+        <text x="38" y="160"><tspan class="mono" fill="#4ade80" font-size="10.5">02</tspan><tspan x="60">Project setup</tspan></text>
+        <text x="38" y="181"><tspan class="mono" fill="#4ade80" font-size="10.5">03</tspan><tspan x="60">Jinja basics</tspan></text>
+        <text x="38" y="202"><tspan class="mono" fill="#4ade80" font-size="10.5">04</tspan><tspan x="60">Materializations</tspan></text>
+        <text x="38" y="223"><tspan class="mono" fill="#4ade80" font-size="10.5">05</tspan><tspan x="60">Sources, medallion</tspan></text>
+        <text x="38" y="244"><tspan class="mono" fill="#4ade80" font-size="10.5">06</tspan><tspan x="60">Testing data quality</tspan></text>
+        <text x="38" y="265"><tspan class="mono" fill="#4ade80" font-size="10.5">07</tspan><tspan x="60">Documentation</tspan></text>
+      </g>
+
+      <!-- Tier 2 -->
+      <rect x="211" y="54" width="170" height="218" rx="10" fill="#19150b" stroke="#4d3c12"/>
+      <rect x="211" y="54" width="170" height="3" rx="1.5" fill="#fbbf24"/>
+      <text x="223" y="75" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#fbbf24">TIER 2</text>
+      <text x="223" y="93" class="sans" font-size="14" font-weight="700" fill="#f6f7fa">Working effectively</text>
+      <text x="223" y="109" class="sans" font-size="10.5" fill="#a89d84">slides + exercises</text>
+      <line x1="223" y1="119" x2="369" y2="119" stroke="#3b3014"/>
+      <g class="sans" font-size="11.5" fill="#ebe3cf">
+        <text x="223" y="139"><tspan class="mono" fill="#fbbf24" font-size="10.5">08</tspan><tspan x="245">Seeds and variables</tspan></text>
+        <text x="223" y="160"><tspan class="mono" fill="#fbbf24" font-size="10.5">09</tspan><tspan x="245">Jinja and macros</tspan></text>
+        <text x="223" y="181"><tspan class="mono" fill="#fbbf24" font-size="10.5">10</tspan><tspan x="245">SCD2 and snapshots</tspan></text>
+        <text x="223" y="202"><tspan class="mono" fill="#fbbf24" font-size="10.5">11</tspan><tspan x="245">Selectors and tags</tspan></text>
+        <text x="223" y="223"><tspan class="mono" fill="#fbbf24" font-size="10.5">12</tspan><tspan x="245">CI/CD and slim CI</tspan></text>
+      </g>
+
+      <!-- Tier 3: planned -->
+      <rect x="396" y="54" width="170" height="218" rx="10" fill="#170f13" stroke="#6b2b3b" stroke-dasharray="5 4"/>
+      <rect x="396" y="54" width="170" height="3" rx="1.5" fill="#fb7185"/>
+      <text x="408" y="75" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#fb7185">TIER 3</text>
+      <text x="408" y="93" class="sans" font-size="14" font-weight="700" fill="#f6f7fa">Production</text>
+      <text x="408" y="109" class="sans" font-size="10.5" fill="#a88f96">planned</text>
+      <line x1="408" y1="119" x2="554" y2="119" stroke="#3a1f27"/>
+      <g class="sans" font-size="11.5" fill="#c9b5ba">
+        <text x="408" y="139"><tspan class="mono" fill="#fb7185" font-size="10.5">13</tspan><tspan x="430">Advanced testing</tspan></text>
+        <text x="408" y="160"><tspan class="mono" fill="#fb7185" font-size="10.5">14</tspan><tspan x="430">Incremental patterns</tspan></text>
+        <text x="408" y="181"><tspan class="mono" fill="#fb7185" font-size="10.5">15</tspan><tspan x="430">Custom macros</tspan></text>
+        <text x="408" y="202"><tspan class="mono" fill="#fb7185" font-size="10.5">16</tspan><tspan x="430">Governance, contracts</tspan></text>
+      </g>
+      <text x="408" y="258" class="sans" font-size="10.5" fill="#8a7a7f">outlined in the agenda</text>
+
+      <!-- ================= CARD: the exercise project ================= -->
+      <g filter="url(#soft)">
+        <rect x="10" y="294" width="572" height="72" rx="16" fill="#12151c" stroke="#2a2f3a"/>
+      </g>
+      <text x="34" y="326" class="sans" font-size="12" font-weight="700" letter-spacing="1.3" fill="#ff8a70">THE PROJECT</text>
+      <text x="34" y="344" class="mono" font-size="11" fill="#a3acbb">dbt_training</text>
+
+      <g class="mono" font-size="11.5" fill="#ffd9cf">
+        <rect x="170" y="312" width="84" height="38" rx="6" fill="#221512" stroke="#7a3a2c"/>
+        <text x="212" y="328" text-anchor="middle">seeds/</text>
+        <text x="212" y="343" text-anchor="middle" class="sans" font-size="10" fill="#a3acbb">raw CSVs</text>
+
+        <rect x="272" y="312" width="84" height="38" rx="6" fill="#221512" stroke="#7a3a2c"/>
+        <text x="314" y="328" text-anchor="middle">1_staging</text>
+        <text x="314" y="343" text-anchor="middle" class="sans" font-size="10" fill="#a3acbb">view</text>
+
+        <rect x="374" y="312" width="84" height="38" rx="6" fill="#221512" stroke="#7a3a2c"/>
+        <text x="416" y="328" text-anchor="middle">2_silver</text>
+        <text x="416" y="343" text-anchor="middle" class="sans" font-size="10" fill="#a3acbb">table</text>
+
+        <rect x="476" y="312" width="84" height="38" rx="6" fill="#2a1712" stroke="#ff694b" stroke-width="1.3"/>
+        <text x="518" y="328" text-anchor="middle">3_gold</text>
+        <text x="518" y="343" text-anchor="middle" class="sans" font-size="10" fill="#a3acbb">table</text>
+      </g>
+      <g stroke="#ff8a70" stroke-width="1.4">
+        <line x1="255" y1="331" x2="270" y2="331" marker-end="url(#arr)"/>
+        <line x1="357" y1="331" x2="372" y2="331" marker-end="url(#arr)"/>
+        <line x1="459" y1="331" x2="474" y2="331" marker-end="url(#arr)"/>
+      </g>
+    </svg>
+  </div>
+
+</div>
+</body>
+</html>
