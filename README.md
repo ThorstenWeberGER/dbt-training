@@ -39,10 +39,10 @@ The 16 modules fall into three tiers:
 | Tier | Modules | Topics |
 |------|---------|--------|
 | Foundations | 1-7 | Why dbt, local setup, Jinja basics, materializations, sources, testing, documentation |
-| Working Effectively | 8-12 | Advanced materializations, seeds & variables, macros, SCD2/snapshots, CI/CD and slim CI |
+| Working Effectively | 8-12 | Seeds & variables, Jinja & macros, SCD2/snapshots, selectors & tags, CI/CD and slim CI |
 | Production & Advanced | 13-16 | Advanced testing, custom macros, governance, production patterns |
 
-**Tier 1 (Modules 1-7)** has full lesson content: lesson plans and slides. Tier 2 has slides. Tier 3 is planned.
+**Tiers 1 and 2 (Modules 1-12)** have full lesson content. Every module has a lesson plan and a slide deck, and both tiers have exercise guides and exercise branches. Tier 3 (Modules 13-16) is planned. It has no content or branches yet.
 
 ### Not covered
 
@@ -62,40 +62,54 @@ Here's where each part of the course lives:
 ```
 dbt-training/
 │
-├── module_0X_[topic].md          Detailed lesson plans (Modules 01–07)
+├── handouts/
+│   └── module_XX_[topic].md      Detailed lesson plans, Modules 01-12 (module_01_what_is_dbt.md to module_12_cicd_slim_ci.md)
 │
 ├── presentation/
-│   ├── module_0X_slides.md       Slidev decks mirroring each lesson plan
-│   ├── course_overview_1slide.md One-slide course map (Slidev)
-│   ├── course_overview_2slides.md Two-slide course overview (Slidev)
-│   ├── course_overview_2slides.pdf Pre-rendered PDF version of the overview
-│   ├── package.json              Slidev dependency manifest
+│   ├── module_XX.md              Slidev decks mirroring each lesson plan (module_01.md to module_12.md)
+│   ├── course_overview.md        Course overview deck (Slidev)
+│   ├── launcher.js               Local page that lists the decks and starts the one you pick (npm run launcher)
+│   ├── present.ps1               Windows shortcut for npm run launcher
+│   ├── components/               GlobalBottom.vue: "Overview" link from a deck back to the launcher
+│   ├── resources/                Images used in the decks
+│   ├── package.json              Slidev dependency manifest and npm scripts
 │   └── slidev.config.ts          Slidev configuration
 │
-├── exercises/
-│   ├── exercises.md              Participant guide: step-by-step exercises, Modules 01–07
-│   ├── exercises_trainer.md      Trainer guide: expected outcomes, common mistakes, verify commands
+├── excercises/
+│   ├── README.md                 How to set up and run the exercise project (Snowflake or DuckDB)
+│   ├── guide_participants_tier1.md  Participant guide: step-by-step exercises, Modules 01-07
+│   ├── guide_participants_tier2.md  Participant guide: exercises for Modules 08-12
+│   ├── guide_trainer_all.md      Trainer guide: expected outcomes, common mistakes, verify commands
 │   ├── dbt_project.yml           dbt project config handed to participants
 │   ├── packages.yml              dbt package dependencies (dbt_utils)
-│   ├── profiles.yml.example      Snowflake connection template (copy to ~/.dbt/profiles.yml)
-│   ├── models/                   SQL scaffold: pre-built Silver models + buggy staging model
-│   ├── seeds/                    Bronze CSV data loaded via `dbt seed`
-│   └── reference/                Silver expected-output CSVs for trainer verification
+│   ├── profiles.yml.example      Snowflake and DuckDB connection template (copy to ~/.dbt/profiles.yml)
+│   ├── requirements.txt          Python packages: dbt-core, dbt-snowflake, dbt-duckdb
+│   ├── models/                   Staging, Silver and Gold models
+│   ├── macros/                   Project macros
+│   ├── snapshots/                SCD2 snapshot for Module 10
+│   └── seeds/                    Bronze CSV data and lookup tables loaded via `dbt seed`
 │
 ├── resources/
 │   ├── reference.md              Book-to-module mapping (Analytics Engineering with dbt, O'Reilly)
 │   ├── Data_Quality_Validation.md Data quality validation framework and patterns
-│   └── dbt_mindmap_light.png     Curriculum mind map image
-│
-├── public/
+│   ├── dbt_mindmap_light.png     Curriculum mind map image
 │   ├── dbt_mindmap.jsx           React mind map of the full curriculum
 │   ├── dbt_quality_validation.tsx React data quality validation demo component
 │   ├── mindmap.html              Standalone HTML viewer for the mind map
 │   └── quality.html              Standalone HTML viewer for the validation demo
 │
-├── dbt_training_agenda_bloomwell.md  Full 16-module agenda with durations and goals
-├── dbt_training_methodology.md       Delivery framework and pedagogical approach
-└── CLAUDE.md                         AI assistant instructions for this repo
+├── docs/
+│   ├── dbt_training_agenda_bloomwell.md  Full 16-module agenda with durations and goals
+│   ├── dbt_training_methodology.md       Delivery framework and pedagogical approach
+│   ├── session_retrospective.md          Lessons learned while building the curriculum
+│   ├── checklist.md                      Configuration reference for new dbt projects on Snowflake
+│   ├── claude_plan_to_create_tier2.md    The plan used to build Tier 2 (Modules 08-12)
+│   └── hero-banner.png                   README banner, rendered from hero-banner.html by render_banner.py
+│
+├── pdfs/                         PDF copies of the handouts, exercise guides, resources and slides
+├── convert_to_pdf.py             Builds those PDFs from the Markdown files (uses Microsoft Edge)
+├── linkedin-promo/               LinkedIn article and post about the course
+└── CLAUDE.md                     AI assistant instructions for this repo
 ```
 
 ---
@@ -106,12 +120,13 @@ Start with the document that matches your role:
 
 | Document | Who reads it | What it contains |
 |----------|-------------|-----------------|
-| `dbt_training_agenda_bloomwell.md` | Trainers, team leads | Full 16-module curriculum, durations, learning goals |
-| `dbt_training_methodology.md` | Trainers | How to structure and deliver sessions, the pedagogical framework |
-| `module_0X_[topic].md` | Trainers, self-study | Detailed lesson plan: recap → theory → live demo → exercise → debrief |
-| `presentation/module_0X_slides.md` | Trainers (present) | Slidev deck for the session, mirrors the lesson plan |
-| `exercises/exercises.md` | You (participant) | Step-by-step coding exercises building one dbt project across Modules 01-07 |
-| `exercises/exercises_trainer.md` | Trainers | Per-step expected outcomes, deliberate bugs explained, verify commands |
+| `docs/dbt_training_agenda_bloomwell.md` | Trainers, team leads | Full 16-module curriculum, durations, learning goals |
+| `docs/dbt_training_methodology.md` | Trainers | How to structure and deliver sessions, the pedagogical framework |
+| `handouts/module_XX_[topic].md` | Trainers, self-study | Detailed lesson plan: recap → theory → live demo → exercise → debrief |
+| `presentation/module_XX.md` | Trainers (present) | Slidev deck for the session, mirrors the lesson plan |
+| `excercises/guide_participants_tier1.md` | You (participant) | Step-by-step coding exercises building one dbt project across Modules 01-07 |
+| `excercises/guide_participants_tier2.md` | You (participant) | Exercises for Modules 08-12 on the same project |
+| `excercises/guide_trainer_all.md` | Trainers | Per-step expected outcomes, deliberate bugs explained, verify commands |
 | `resources/reference.md` | Self-study | Chapter-to-module mapping for the O'Reilly dbt book |
 
 ---
@@ -122,26 +137,26 @@ You need these tools to run the slides and the exercises:
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| Node.js | ≥ 18 | Run Slidev |
+| Node.js | 20.19+ or 22.12+ | Run Slidev |
 | npm | ≥ 8 | Install Slidev packages |
-| dbt Core | ≥ 1.5 | Run exercises |
+| dbt Core | 1.11 (pinned in `excercises/requirements.txt`) | Run exercises |
 | Snowflake account | N/A | Target for exercises |
 | git | any | Clone and work with the repo |
 
-To install dbt Core: `pip install dbt-snowflake`
+To install dbt Core with the Snowflake and DuckDB adapters, run `pip install -r excercises/requirements.txt`. `excercises/README.md` has the full setup, including the Python version.
 
 ---
 
-## The hands-on project (`exercises/`)
+## The hands-on project (`excercises/`)
 
-You'll build one dbt project step by step across Modules 01-07. You start from a partly built scaffold: a broken staging model and four untested Silver models. You add the staging layer, tests and documentation one session at a time.
+You'll build one dbt project step by step across Modules 01-07. You start from a partly built scaffold: a broken staging model and four untested Silver models. You add the staging layer, tests and documentation one session at a time. In Tier 2 (Modules 08-12), you keep working on the same project.
 
 dbt needs a connection before you can run anything. So before you start, copy the connection template and set it up for your environment:
 
 ```bash
-cp exercises/profiles.yml.example ~/.dbt/profiles.yml
+cp excercises/profiles.yml.example ~/.dbt/profiles.yml
 # Edit ~/.dbt/profiles.yml: set account, user, role, warehouse, database, schema
-dbt debug   # run from inside exercises/; all checks must pass before Module 03
+dbt debug   # run from inside excercises/; all checks must pass before Module 03
 ```
 
 > `profiles.yml` holds your credentials. It's gitignored, and you must never commit it.
@@ -156,7 +171,7 @@ The slide decks in `presentation/` use [Slidev](https://sli.dev). It's a Markdow
 
 You need:
 
-- **Node.js** 18 or later (`node --version` to check)
+- **Node.js** 20.19+ or 22.12+ (`node --version` to check)
 - **npm** 8 or later (`npm --version` to check)
 
 ### Install
@@ -172,7 +187,7 @@ This installs Slidev and its dependencies into `presentation/node_modules/`. You
 
 ```bash
 cd presentation
-npx slidev module_01_slides.md
+npx slidev module_01.md
 ```
 
 Slidev starts a local dev server and opens the slides in your browser at `http://localhost:3030`. Edit the `.md` file and the browser updates live.
@@ -180,8 +195,8 @@ Slidev starts a local dev server and opens the slides in your browser at `http:/
 To open a different module, replace the filename:
 
 ```bash
-npx slidev module_06_slides.md
-npx slidev course_overview_2slides.md
+npx slidev module_06.md
+npx slidev course_overview.md
 ```
 
 ### Present in fullscreen
@@ -191,7 +206,7 @@ Press `F` in the browser to enter fullscreen. Use the arrow keys or swipe to mov
 ### Export to PDF
 
 ```bash
-npx slidev export module_01_slides.md --output module_01.pdf
+npx slidev export module_01.md --output module_01.pdf
 ```
 
 PDF rendering needs Playwright (`npx playwright install`). You can also use the browser's Print → Save as PDF in presentation mode.
@@ -199,7 +214,7 @@ PDF rendering needs Playwright (`npx playwright install`). You can also use the 
 ### Build as static HTML
 
 ```bash
-npx slidev build module_01_slides.md --out dist/
+npx slidev build module_01.md --out dist/
 ```
 
 This builds a standalone `dist/` folder you can serve from any static host.

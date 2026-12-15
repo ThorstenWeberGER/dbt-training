@@ -61,7 +61,7 @@ dbt seed --target test
 # Step 2: Build all models
 dbt run --target test
 
-# Step 3: Run tests (expect 1 intentional failure: fct_prescription relationship bug)
+# Step 3: Run tests (on main: no failures, 1 warning)
 dbt test --target test
 ```
 
@@ -74,7 +74,7 @@ To check your results, open the local database in the DuckDB CLI and query the m
 duckdb dbt_training.duckdb
 SELECT * FROM dev.mrt_deals_funnel ORDER BY sort_order;
 SELECT * FROM dev.mrt_country_summary ORDER BY contact_count DESC;
-SELECT * FROM dev.mrt_patient_prescriptions ORDER BY prescription_count DESC;
+SELECT * FROM dev.mrt_patient_prescription ORDER BY prescription_count DESC;
 .quit
 ```
 
@@ -89,6 +89,7 @@ models/
   3_gold/       Aggregated marts (mrt_*) — reporting layer
 macros/
   safe_cast.sql               Safe type casting with optional fallback
+  cast_timestamp_tz.sql       Cast to a timestamp with time zone (Snowflake or DuckDB syntax)
   generate_schema_name.sql    Schema routing override (for DuckDB compatibility)
 snapshots/
   snap_patients.sql           SCD2 snapshot of patient changes (Module 10)
@@ -100,10 +101,18 @@ seeds/
 
 ## Known deliberate bugs (teaching exercises)
 
-The project has three bugs on purpose. You fix each one in the module listed:
+The project has three bugs on purpose. They live on the exercise branches, and you fix each one in the module listed:
 
 | File | Bug | Fixed in |
 |------|-----|----------|
 | `1_staging/stg_hubspot__pipeline_stages.sql` | `materialized='table'` instead of `'view'` | Module 04 |
 | `2_silver/fct_prescription.sql` | `patient_key` and `doctor_key` aliases reversed | Module 06 |
 | `3_gold/mrt_country_summary.sql` | Wrong join column (`p.patient_key` instead of `p.country_code`) | Module 08 |
+
+Here's which branch has which bug:
+
+- `stg_hubspot__pipeline_stages.sql`: `dbt-project-module-01---04`, and still on `main`
+- `fct_prescription.sql`: `dbt-project-module-01---04`, `dbt-project-module-05` and `dbt-project-module-06-07`
+- `mrt_country_summary.sql`: `dbt-project-module-08`
+
+`main` already has the fixes for the last two bugs.

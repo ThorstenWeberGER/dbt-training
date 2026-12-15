@@ -24,7 +24,7 @@ This is a **dbt training curriculum** for the data team — not an actual dbt pr
 
 The repo has two distinct parts:
 
-**Curriculum content** (root): Markdown lesson plans, Slidev presentation decks, participant/trainer guides. No build system — nothing to compile.
+**Curriculum content** (`handouts/`, `presentation/`, `docs/`, `resources/`): Markdown lesson plans, Slidev presentation decks, agenda and reference material. The participant/trainer guides are in `excercises/`. No build system: nothing to compile.
 
 **Exercise project** (`excercises/`): A fully runnable dbt project (Snowflake primary / DuckDB local test). It has real commands. Always run from inside `excercises/`:
 
@@ -60,16 +60,16 @@ Each branch is a standalone complete snapshot — no dependency on prior branche
 
 | File / Path | Purpose |
 |------|---------|
-| `dbt_training_agenda_bloomwell.md` | Curriculum outline with durations and learning goals |
-| `dbt_training_methodology.md` | How to structure and deliver sessions; pedagogical framework |
+| `docs/dbt_training_agenda_bloomwell.md` | Curriculum outline with durations and learning goals |
+| `docs/dbt_training_methodology.md` | How to structure and deliver sessions; pedagogical framework |
 | `presentation/module_XX.md` | Slidev decks — `module_01.md` through `module_12.md` |
 | `excercises/guide_participants_tier1.md` | Participant handout for Tier 1 (M01–07) |
 | `excercises/guide_participants_tier2.md` | Participant handout for Tier 2 (M08–12) |
 | `excercises/guide_trainer_all.md` | Trainer guide with answers and facilitation notes for all modules |
 | `excercises/` | Runnable dbt project — seeds, models, macros, snapshots, tests |
 | `docs/session_retrospective.md` | Session retrospective with operational lessons learned |
-| `reference.md` | Book-to-module mapping for *Analytics Engineering with SQL and dbt* (O'Reilly) |
-| `dbt_mindmap.jsx` | React mind map visualizing the full curriculum |
+| `resources/reference.md` | Book-to-module mapping for *Analytics Engineering with SQL and dbt* (O'Reilly) |
+| `resources/dbt_mindmap.jsx` | React mind map visualizing the full curriculum |
 
 ## Curriculum Architecture
 
@@ -84,7 +84,7 @@ When adding or editing module content, use Modules 1–7 as the style and depth 
 
 ## Module Content Structure
 
-Every detailed lesson (`module_0X_[topic].md`) follows this structure:
+Every detailed lesson (`handouts/module_XX_[topic].md`) follows this structure:
 
 1. **Opening Recap** — retrieval practice from the previous module
 2. **Theory Block** — concept explanation with examples
@@ -93,7 +93,7 @@ Every detailed lesson (`module_0X_[topic].md`) follows this structure:
 5. **Debrief** — 3-bullet summary + stress-testing understanding
 6. **Homework** (optional) — async reading or practice
 
-Slides files (`module_0X_slides.md`) mirror the same content in Slidev format: YAML frontmatter, slides separated by `---`, Tailwind utility classes for layout, and speaker notes in `<!-- -->` HTML comments after each slide's content.
+Slides files (`presentation/module_XX.md`) mirror the same content in Slidev format: YAML frontmatter, slides separated by `---`, Tailwind utility classes for layout, and speaker notes in `<!-- -->` HTML comments after each slide's content.
 
 ## Data Stack
 
