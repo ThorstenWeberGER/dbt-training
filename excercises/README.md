@@ -1,16 +1,21 @@
-# dbt Training — Exercise Project
+# dbt training: exercise project
+
+You can run this dbt project in two modes: on Snowflake during training sessions, or locally on DuckDB with no credentials.
 
 ## Prerequisites
-- Python 3.9–3.12 (Python 3.13+ is not yet supported by dbt-core)
+
+You need:
+
+- Python 3.9-3.12 (dbt-core doesn't support Python 3.13+ yet)
 - pip
 - Snowflake account with training credentials (for training sessions)
 
-## Two Modes
+## Two modes
 
 ### Training mode (Snowflake)
 
-The trainer pre-loads all source tables into `DBT_TRAINING.HUBSPOT_RAW` before training starts.
-Participants only seed the lookup tables:
+Before training starts, the trainer pre-loads all source tables into `DBT_TRAINING.HUBSPOT_RAW`.
+You only seed the lookup tables:
 
 ```bash
 # Create and activate virtual environment (Python 3.12 required — 3.13+ breaks dbt)
@@ -31,7 +36,11 @@ dbt seed --select country_codes product_categories
 dbt build
 ```
 
-### Local testing mode (DuckDB — no credentials needed)
+### Local testing mode (DuckDB, no credentials needed)
+
+> **Why two steps?** DuckDB checks that referenced tables exist when it creates a view.
+> `dbt build` tries to create models in parallel with seeds. That fails because
+> the source tables don't exist yet. Always run `dbt seed` first.
 
 ```bash
 # Create and activate virtual environment
@@ -56,11 +65,9 @@ dbt run --target test
 dbt test --target test
 ```
 
-> **Why two steps?** DuckDB validates that referenced tables exist at view-creation time.
-> Running `dbt build` tries to create models in parallel with seeds, which fails because
-> the source tables don't exist yet. Always run `dbt seed` first.
-
 ## Viewing results (DuckDB)
+
+To check your results, open the local database in the DuckDB CLI and query the marts:
 
 ```bash
 # Open DuckDB CLI and query the local database
@@ -72,6 +79,8 @@ SELECT * FROM dev.mrt_patient_prescriptions ORDER BY prescription_count DESC;
 ```
 
 ## Project structure
+
+Here's what each folder holds:
 
 ```
 models/
@@ -90,6 +99,8 @@ seeds/
 ```
 
 ## Known deliberate bugs (teaching exercises)
+
+The project has three bugs on purpose. You fix each one in the module listed:
 
 | File | Bug | Fixed in |
 |------|-----|----------|
