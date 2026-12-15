@@ -1,3 +1,5 @@
+![dbt Training: a 16-module dbt course in three tiers, with slides, exercises and one dbt project you build step by step. The course map shows every module by name, Tiers 1 and 2 with slides and exercises, Tier 3 planned, and the project's seeds, staging, silver and gold layers](docs/hero-banner.png)
+
 # dbt Training for a Data Team
 
 > **For Recruiters:** The 16-module dbt curriculum I designed and delivered to my team over 8 weeks, evidence of both deep dbt expertise and the ability to teach it.
